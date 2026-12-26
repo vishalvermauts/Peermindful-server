@@ -8,7 +8,7 @@ import { call, KEK, testConfig, userIdOf, userWithTiming, makeInternal, type Har
 export const NOW = new Date("2026-12-18T02:00:00.000Z"); // a Friday, user-local date 2026-12-18 in UTC
 export const TODAY = "2026-12-18";
 
-export interface AppExtras { pushSender?: import("../src/push/sender.js").PushSender; modelGateway?: ModelGateway | undefined; crisisResources?: CrisisResourceProvider; usageGovernor?: UsageGovernor; now?: () => Date }
+export interface AppExtras { pushSender?: import("../src/push/sender.js").PushSender; modelGateway?: ModelGateway | undefined; crisisResources?: CrisisResourceProvider; usageGovernor?: UsageGovernor; now?: () => Date; synthesizer?: import("../src/speech/synthesizer.js").Synthesizer }
 
 /** Harness with a fixed clock and optional agent fakes. */
 export async function startInsightHarness(over: Record<string, string> = {}, extras: AppExtras = {}): Promise<Harness & { clock: { now: Date } }> {

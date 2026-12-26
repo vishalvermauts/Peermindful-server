@@ -24,7 +24,6 @@ describe("legal documents", () => {
   it("does not use the retired feature names", () => {
     for (const id of LEGAL_DOC_IDS) expect(legalMarkdown(LEGAL_DOCS[id]), id).not.toMatch(/\bpatterns?\b|\btime\s+machine\b/i);
   });
-  // The app is a separate program and is not in the public server repository; the check runs where it is present.
   it.skipIf(!existsSync(new URL("../../../apps/android/src/onboarding/disclosure.ts", import.meta.url)))("keeps the disclosure sentence equal to the one shown before birth details are collected", () => {
     const app = readFileSync(new URL("../../../apps/android/src/onboarding/disclosure.ts", import.meta.url), "utf8");
     expect(app).toContain(LEGAL_TIMING_STATEMENT);

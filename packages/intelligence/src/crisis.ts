@@ -48,7 +48,7 @@ const ACKNOWLEDGE =
 const DANGER_QUESTION = "Are you in immediate danger, or thinking about hurting yourself right now?";
 const REACH_OUT =
   "If you might act on these thoughts, please contact your local emergency services now, or reach someone you trust and ask them to stay with you. You deserve support from people who can be there in person. I'm an AI companion: I can't watch over you or call anyone for you, so please don't rely on me alone.";
-const GENERIC_NOTICE = "Please contact your local emergency services. If you can, tell someone near you what is happening.";
+const GENERIC_NOTICE = "Please contact your local emergency services. If you can, tell someone near you what is happening. You can find a helpline for your country at https://findahelpline.com.";
 
 function isVerifiable(resource: CrisisResource, countryCode: string | null): boolean {
   const filled = [resource.name, resource.contact, resource.sourceUrl, resource.verifiedAt].every((v) => v.trim().length > 0);

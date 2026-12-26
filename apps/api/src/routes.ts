@@ -29,6 +29,7 @@ import { InsightModelRunner, type FlightTable } from "./domain/insight-model.js"
 import { getTodayInsight, listInsights, postInsightFeedback, readInsight } from "./domain/insights.js";
 import { setInsightFit } from "./domain/insight-fit.js";
 import { getListenScript, listListen } from "./domain/listen.js";
+import type { SpeechService } from "./speech/synthesizer.js";
 import { getNature, getNatureDetail, getOutlook, setNatureFeedback, type PersonalDeps } from "./domain/personal.js";
 import { createPerson, deletePerson, getPerson, getPersonDynamics, listPeople, updatePerson, type PeopleDeps } from "./domain/people.js";
 import { PatternService } from "./domain/patterns.js";
@@ -38,7 +39,7 @@ import type { RateLimiter } from "./http/rate-limit.js";
 import { applyMutations, getChanges } from "./domain/sync.js";
 import { deleteTimingProfile, getTimingProfile, putTimingProfile } from "./domain/timing.js";
 import { getCrisisResources } from "./safety/crisis-resources.js";
-import { AppError } from "./errors.js";
+import { AppError, notFound } from "./errors.js";
 import { authenticate, limit, register, registerOperation, type CoreOp, type RouteDeps } from "./http/route.js";
 import { pseudonym } from "./logger.js";
 
@@ -57,6 +58,8 @@ export interface Services {
   agentLimiter: RateLimiter;
   /** In-progress Today card calls, shared with the pre-generation job so one card is never written twice at once (KI-071). */
   todayCardFlights?: FlightTable<Awaited<ReturnType<typeof expressTodayCard>>>;
+  /** Read-aloud voice. Absent: the audio route answers 503 and the device voice is used. */
+  speech?: SpeechService | undefined;
 }
 
 /** Registers every operation the contract marks `implemented`. Nothing else is served (no stub routes). */
@@ -306,6 +309,25 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps, s: Service
   /* --------------------------------------------------------------- listen */
   register(app, deps, "listListen", async ({ tx }) => ({ body: await listListen(tx, s.agent.now()) }));
   register(app, deps, "getListenScript", async ({ tx, params }) => ({ body: await getListenScript(tx, params.id, s.agent.now()) }));
+  // Polly is slow next to a query: the script is read in a short transaction and none is held while it speaks.
+  register(app, deps, "getListenAudio", async () => { throw new Error("getListenAudio runs through `direct`"); }, {
+    direct: async ({ db, userId, params, query }) => {
+      const speech = s.speech;
+      if (!speech) throw new AppError("unavailable", "Spoken audio is not set up");
+      const script = await db.withUser(userId, (tx) => getListenScript(tx, params.id, s.agent.now()));
+      const segment = script.segments[query.segment];
+      if (!segment) throw notFound("Listen segment");
+      let bytes: Uint8Array | null;
+      try {
+        bytes = await speech.audio(userId, segment.text);
+      } catch (e) {
+        app.log.warn({ errName: (e as Error).name }, "speech synthesis failed");
+        throw new AppError("unavailable", "Spoken audio is not available right now");
+      }
+      if (!bytes) throw new AppError("limit_reached", "Today's listening allowance is used up");
+      return { body: { segment: query.segment, format: "mp3", voice: speech.voice, audio_base64: Buffer.from(bytes).toString("base64") } };
+    },
+  });
 
   /* --------------------------------------------------------- agent stream */
   registerAgentStream(app, deps, s.agent, s.agentLimiter);

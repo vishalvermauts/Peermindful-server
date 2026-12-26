@@ -515,6 +515,9 @@ export const ListenScript = Name(
   }),
 );
 export const ListenIdParam = z.object({ id: z.string().regex(/^[a-z0-9-]{3,40}$/) });
+export const ListenAudioQuery = z.object({ segment: z.coerce.number().int().min(0).max(200) });
+export const ListenAudio = Name("ListenAudio", z.object({ segment: z.number().int().min(0), format: z.literal("mp3"), voice: z.string(), audio_base64: z.string().min(1) }));
+export type ListenAudio = z.infer<typeof ListenAudio>;
 export type ListenSession = z.infer<typeof ListenSession>;
 export type ListenList = z.infer<typeof ListenList>;
 export type ListenScript = z.infer<typeof ListenScript>;

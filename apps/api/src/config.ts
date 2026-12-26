@@ -140,6 +140,12 @@ const EnvSchema = z
     /** Agent turns per minute per user (separate from the general per-route limit; model calls are the costly path). */
     AGENT_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).default(20),
     /** Model tokens (input + output) one user may consume per UTC day through the agent. */
+    /** Read-aloud voice (DEC-086). "none" leaves the device voice in charge. */
+    TTS_PROVIDER: z.enum(["none", "polly"]).default("none"),
+    TTS_VOICE: z.string().regex(/^[A-Za-z]{2,20}$/).default("Joanna"),
+    TTS_ENGINE: z.enum(["neural", "generative"]).default("neural"),
+    TTS_REGION: z.string().regex(/^[a-z]{2}-[a-z]+-\d$/).default("ap-southeast-2"),
+    TTS_DAILY_CHARS_PER_USER: z.coerce.number().int().min(0).default(20000),
     AGENT_DAILY_TOKEN_CAP: z.coerce.number().int().min(0).default(200000),
     AGENT_MAX_INPUT_TOKENS: z.coerce.number().int().min(100).default(6000),
     AGENT_MAX_OUTPUT_TOKENS: z.coerce.number().int().min(50).default(700),
@@ -235,6 +241,7 @@ const DEFAULT_FEATURE_CHAINS: Partial<Record<ModelFeature, readonly string[]>> =
 const SemverMap = z.record(z.string(), z.string().regex(/^\d+\.\d+\.\d+$/));
 
 export interface Config {
+  tts: { provider: "none" | "polly"; voice: string; engine: "neural" | "generative"; region: string; dailyCharsPerUser: number };
   nodeEnv: "development" | "test" | "production";
   host: string;
   port: number;
@@ -318,6 +325,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     jwks: e.AUTH_JWKS_URL && e.AUTH_ISSUER && e.AUTH_AUDIENCE ? { url: e.AUTH_JWKS_URL, issuer: e.AUTH_ISSUER, audience: e.AUTH_AUDIENCE } : undefined,
     firebaseProjectId: e.AUTH_FIREBASE_PROJECT_ID,
     firebaseEmulator: e.AUTH_FIREBASE_EMULATOR,
+    tts: { provider: e.TTS_PROVIDER, voice: e.TTS_VOICE, engine: e.TTS_ENGINE, region: e.TTS_REGION, dailyCharsPerUser: e.TTS_DAILY_CHARS_PER_USER },
     keyProvider: e.KEY_PROVIDER,
     awsKmsKeyArn: e.AWS_KMS_KEY_ID,
     devKekBase64: e.DEV_KEK_BASE64,

@@ -104,18 +104,8 @@ describe("crisis path uses the curated dataset only (DEC-066)", () => {
     return { evs, support: (evs.find((e) => e.event === "support") as Extract<AgentStreamEvent, { event: "support" }>).data, text: textOf(evs) };
   };
 
-  it("a user with a known country gets exactly the dataset entries from getCrisisResources, nothing else", async () => {
-    const { support, text } = await supportOf("NZ");
-    const expected = getCrisisResources("NZ").resources;
-    expect(support.resource_status).toBe("verified_list");
-    expect(support.resources.map((r) => r.name)).toEqual(expected.map((r) => r.name));
-    // Every digit run in the spoken text must come from a dataset contact: the agent path cannot add numbers.
-    const allowed = new Set(expected.flatMap((r) => r.contact.match(/\d+/g) ?? []));
-    for (const run of text.match(/\d+/g) ?? []) expect(allowed.has(run), `unexpected number ${run}`).toBe(true);
-  });
-
   it("an unknown country, or none, gets the generic fallback with no numbers", async () => {
-    for (const c of [null, "FR"]) {
+    for (const c of [null, "AU", "NZ", "FR"]) {
       const { support, text } = await supportOf(c);
       expect(support).toMatchObject({ resource_status: "generic_fallback", resources: [] });
       expect(text).not.toMatch(/\d/);

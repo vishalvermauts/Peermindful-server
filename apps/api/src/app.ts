@@ -1,3 +1,4 @@
+import { createPollySynthesizer, SpeechService, type Synthesizer } from "./speech/synthesizer.js";
 import { randomUUID } from "node:crypto";
 import cors from "@fastify/cors";
 import Fastify, { LogController, type FastifyBaseLogger, type FastifyInstance } from "fastify";
@@ -58,6 +59,8 @@ export interface AppOptions {
   now?: () => Date;
   /** Push transport. Default: from config (the dev log transport unless push is enabled and set to live). Tests inject fakes. */
   pushSender?: PushSender;
+  /** Read-aloud voice (tests pass a stand-in; production builds Polly from the config). */
+  synthesizer?: Synthesizer;
   /** Log destination (tests capture it). */
   logStream?: DestinationStream;
 }
@@ -221,7 +224,9 @@ export async function buildApp(o: AppOptions): Promise<FastifyInstance> {
   // One table of in-progress Today card calls for the user's own open and the pre-generation job (KI-071).
   const todayCardFlights: FlightTable<Awaited<ReturnType<typeof expressTodayCard>>> = new Map();
   const pushSender = o.pushSender ?? createPushSender(config.push, app.log);
-  registerRoutes(app, deps, { pushDelivers: (type) => config.push.enabled && pushSender.delivers(type), config, crypto, queue, policy, engine, agent, agentLimiter: new InMemoryRateLimiter(config.agent.ratePerMinute), todayCardFlights });
+  const synthesizer = o.synthesizer ?? (config.tts.provider === "polly" ? createPollySynthesizer(config.tts) : undefined);
+  const speech = synthesizer ? new SpeechService(synthesizer, { dailyChars: config.tts.dailyCharsPerUser, now: agent.now }) : undefined;
+  registerRoutes(app, deps, { speech, pushDelivers: (type) => config.push.enabled && pushSender.delivers(type), config, crypto, queue, policy, engine, agent, agentLimiter: new InMemoryRateLimiter(config.agent.ratePerMinute), todayCardFlights });
 
   registerAdmin(app, deps, { config, admission: agent.admission, now: agent.now });
   if (config.webAppDir !== undefined) registerWebApp(app, { dir: config.webAppDir, authDomain: config.firebaseWeb.authDomain });

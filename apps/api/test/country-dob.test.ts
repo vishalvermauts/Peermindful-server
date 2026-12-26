@@ -102,30 +102,12 @@ describe("birth date required, time and place optional (DEC-065)", () => {
 });
 
 describe("crisis resources by country (DEC-066)", () => {
-  it("every dataset entry is complete, sourced, dated and pending review", () => {
-    const entries = loadCrisisDataset();
-    expect(entries.length).toBeGreaterThan(0);
-    for (const e of entries) {
-      expect(e.sourceUrl).toMatch(/^https:\/\//);
-      expect(e.verifiedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(e.verifiedBy).toBe("pending DEC-023 safety owner");
-      expect(e.status).toBe("pendingReview");
-    }
-    expect(new Set(entries.map((e) => e.country))).toEqual(new Set(["AU", "IN", "GB", "US", "CA", "NZ"]));
-  });
-
-  it("known country: curated list, emergency first, public endpoint matches the function", async () => {
-    const r = await call(h, "anon", "GET", "/v1/safety/crisis-resources?country=au", undefined, { token: "" });
-    expect(r.status).toBe(200);
-    expect(r.body).toEqual(getCrisisResources("AU"));
-    expect(r.body.status).toBe("curated_list");
-    expect(r.body.fallback).toBeNull();
-    expect(r.body.resources[0]).toMatchObject({ type: "emergency", contact: "000", review_status: "pending_review" });
-    expect(r.body.resources.some((x: { contact: string }) => x.contact === "13 11 14")).toBe(true);
+  it("ships no per-country numbers (DEC-085)", () => {
+    expect(loadCrisisDataset()).toEqual([]);
   });
 
   it("unknown or invalid country: local emergency number plus Find A Helpline, no numbers", async () => {
-    for (const c of ["ZZ", "FR", "x1"]) {
+    for (const c of ["AU", "US", "ZZ", "FR", "x1"]) {
       const r = await call(h, "anon", "GET", `/v1/safety/crisis-resources?country=${c}`, undefined, { token: "" });
       expect(r.status).toBe(200);
       expect(r.body.status).toBe("generic_fallback");

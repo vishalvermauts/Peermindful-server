@@ -18,8 +18,8 @@ export const LEGAL_OPERATOR: { companyName: string | null; address: string | nul
 export const BACKUP_PURGE_DAYS = 30;
 export const BACKUP_PURGE_STATEMENT = `Copies in backups are removed within ${BACKUP_PURGE_DAYS} days.`;
 
-export const LEGAL_VERSION = "0.5 (draft)";
-export const LEGAL_LAST_UPDATED = "25 December 2026";
+export const LEGAL_VERSION = "0.6 (draft)";
+export const LEGAL_LAST_UPDATED = "26 December 2026";
 export const LEGAL_DRAFT_NOTICE = "Draft awaiting legal review. It describes how PeerMindful works today and may change before launch.";
 /** How long a person has to act on a deletion request made on the web page. A founder commitment to confirm (KNOWN_ISSUES). */
 export const DELETION_REQUEST_DAYS = 30;
@@ -73,7 +73,7 @@ const privacy: LegalDoc = {
       heading: "What we collect",
       paragraphs: ["We collect what you give us, what is needed to sign you in and what the app works out to show you."],
       bullets: [
-        "Sign-in identity. You sign in with Google or with a link sent to your email address. Google Firebase Authentication holds your email address and, with Google sign-in, the name and picture on your Google account. Our own database stores a sign-in reference and the date your email was verified, not your email address.",
+        "Sign-in identity. You can sign in with Google, an emailed link or, for accounts we set up, a password. Google Firebase Authentication holds your email address and, with Google sign-in, the name and picture on your Google account. Our own database stores a sign-in reference and the date your email was verified, not your email address.",
         "Profile. The name you choose, your country, language setting, time zone, preferred tone and the areas of life that matter to you.",
         "Birth details. Your birth date, and your birth time and place if you add them. They are encrypted.",
         "People you add. A name or label, how you know them and their birth details. The birth details are encrypted. The name and relationship are stored separately from your main records, without field encryption.",
@@ -121,9 +121,10 @@ const privacy: LegalDoc = {
       id: "ai",
       heading: "AI processing and where your information goes",
       paragraphs: [
-        "PeerMindful writes some of its text with an AI model reached through a router that follows the OpenAI interface. The production AI provider and the data region have not been decided yet. Until they are, only made-up test data is meant to pass through the test router. This policy will name the providers and regions before real members use the service.",
+        "PeerMindful writes some of its text with AI models. Companion messages and personal text are processed by our AI model router, router.helixengine.app, which follows the OpenAI interface. We have not yet confirmed where it processes data or its terms on retention and training.",
+        "Spoken readings are created by Amazon Polly, an Amazon Web Services service in Sydney, Australia, from the text of the page.",
         "Only what is needed for the page or reply being written is sent. Your birth date, time and place are not sent. Your account details, email address and profile name are not sent. Names of other people are not sent unless you wrote them yourself. See How PeerMindful uses AI for the detail.",
-        "Other processors are Google (Firebase Authentication and Google sign-in) and the hosting provider for the app service, which has not been chosen. Our website, peermindful.com, is hosted by Vercel, which keeps short technical logs of visits, such as the internet address and the page requested. The website uses no cookies and no analytics. If push notifications are switched on, the message is delivered through the Expo push service and Google Firebase Cloud Messaging. The morning message says only that your page is ready. It carries that day's headline, which is written from your information and may show on your lock screen, only if you switch that on. These services may process information outside your country.",
+        "Other processors are Google (Firebase Authentication and Google sign-in) and Amazon Web Services, which hosts the app service in Sydney, Australia. Our website, peermindful.com, is hosted by Vercel, which keeps short technical logs of visits, such as the internet address and the page requested. The website uses no cookies and no analytics. If you sign in on the website, your sign-in session and a few settings are kept in your browser. If push notifications are switched on, the message is delivered through the Expo push service and Google Firebase Cloud Messaging. The morning message says only that your page is ready. It carries that day's headline, which is written from your information and may show on your lock screen, only if you switch that on. These services may process information outside your country.",
         "We may also disclose information where the law requires it.",
       ],
     },
@@ -230,7 +231,7 @@ const data: LegalDoc = {
     {
       id: "device",
       heading: "What stays on your phone",
-      paragraphs: ["Your sign-in session is kept in secure storage. Settings, unsent text, changes waiting to sync and a copy of recent content are kept in the app's own storage so it works offline. Android backup is turned off for the app. Signing out clears this device and does not delete your account. Reading aloud uses the voice service on your phone."],
+      paragraphs: ["Your sign-in session is kept in secure storage. Settings, unsent text, changes waiting to sync and a copy of recent content are kept in the app's own storage so it works offline. Android backup is turned off for the app. Signing out clears this device and does not delete your account. Reading aloud uses a voice from Amazon Polly, or the voice service on your phone when that is not available."],
     },
     { id: "export", heading: "Export your data", paragraphs: ["Open You, then Your data, then Export my data. Keep the file somewhere safe, because it can contain your private writing and birth details."] },
     {
@@ -278,7 +279,7 @@ const ai: LegalDoc = {
     {
       id: "provider",
       heading: "Provider and region",
-      paragraphs: ["The model is reached through an OpenAI-compatible router. The production provider and data region are still to be decided, including its terms on retention and training. They will be named here before real members use the service."],
+      paragraphs: ["Companion messages and personal text are processed by our AI model router, router.helixengine.app. Its data region and terms on retention and training are not yet confirmed.", "Spoken readings are created by Amazon Polly from the text of the page."],
     },
     { id: "limits", heading: "Limits and your control", paragraphs: ["AI text can be wrong. Answer Fits or Not me, correct or delete memories and echoes, use Report this on a page or a reply, or contact us. Messages that suggest you may be in danger are answered with fixed safety information instead of a model reply."] },
   ],
