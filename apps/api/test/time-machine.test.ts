@@ -91,7 +91,7 @@ describe("time machine: removed while the model was writing (A67 security review
 
 describe("time machine: reading a day", () => {
   it("lets the writer rewrite a refused draft, and stops at three model calls (rule 18)", async () => {
-    const { h, prompts } = await start("You will get there before long");
+    const { h, prompts } = await start("Your horoscope looks kind today");
     const u = uid();
     await readyUser(h, u);
     await setPriorities(h, u, ["career"]);

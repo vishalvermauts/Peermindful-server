@@ -99,10 +99,14 @@ describe("a rejected draft is repaired, not thrown away", () => {
     expect(validateTodayCard(fixed, sources, context)).toEqual([]);
   });
 
-  it("never rewrites a prediction: that draft stays refused", async () => {
+  it("replaces a prediction and keeps the rest of the page, but refuses a page that names the engine", async () => {
     const { p, good } = setup();
     const bad = { ...good, area_lines: { ...good.area_lines, work: "You will get the role." } };
-    expect((await express(p, [bad, bad])).card).toBeNull();
+    const card = (await express(p, [bad, bad])).card;
+    expect(card).toMatchObject({ kind: "full", headline: good.headline });
+    expect(JSON.stringify(card)).not.toContain("You will get the role");
+    const leak = { ...good, area_lines: { ...good.area_lines, work: "Your horoscope suggests rest." } };
+    expect((await express(p, [leak, leak])).card).toBeNull();
   });
 
   it("serves the repaired first draft when the retry never comes", async () => {

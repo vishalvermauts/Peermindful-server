@@ -1124,7 +1124,8 @@ function ownStory(plan: InsightPlan, context: CardValidationContext, area: CardA
 
 const ARTICLES_RE = /\b(?:a|an|the|your)\s+/gi;
 /** Violations that a page of prose loses by dropping the sentence that carries them. */
-const DROPPABLE: ReadonlySet<CardViolationCode> = new Set(["generic_advice", "day_focus_conflict", "phrase_repeat", "internal_plan_wording", "internal_term", "copied_seed", "stage_conflict", "history_repeat", "past_claim", "rest_day_work", "filler_phrase", "high_stakes_outlook", "count_tell", "streak_tell", "percentage_tell", "strange_imagery", "invented_timeline", "closed_venue"]);
+const REMOVABLE_VOCABULARY: ReadonlySet<string> = new Set(["deterministic_prediction", "clinical_label"]);
+const DROPPABLE: ReadonlySet<CardViolationCode> = new Set(["deterministic_prediction", "clinical_label", "generic_advice", "day_focus_conflict", "phrase_repeat", "internal_plan_wording", "internal_term", "copied_seed", "stage_conflict", "history_repeat", "past_claim", "rest_day_work", "filler_phrase", "high_stakes_outlook", "count_tell", "streak_tell", "percentage_tell", "strange_imagery", "invented_timeline", "closed_venue"]);
 const APPENDED_HEDGE = "It may help to begin with just one part of it.";
 /** A closing outlook sentence that agrees with the day's own kind. */
 const APPENDED_OUTLOOK: Readonly<Record<TimingPeriodLabel, string>> = {
@@ -1235,15 +1236,16 @@ function endWithOneQuestion(page: string, fallback: string): string {
  * Safe deterministic repair of a rejected draft (KI-057): articles are corrected, offending sentences are removed, a
  * highlight takes the teaser's casing or is removed, and an offending try, skip or area line is trimmed or replaced by
  * authored catalogue text. It never writes around the user's words and never
- * touches engine vocabulary or predictions: those stay rejected. `replaceHeadline` (the last attempt only) also lets an authored closing question replace one that breaks a rule. The result
+ * touches engine vocabulary: that stays rejected. `replaceHeadline` (the last attempt only) also lets an authored closing question replace one that breaks a rule. The result
  * must still pass validateTodayCard before it is shown.
  */
 export function repairTodayDraft(
   draft: TodayCardDraft, plan: InsightPlan, context: CardValidationContext, replaceHeadline = false, sources?: ReadonlyMap<string, CardSource>,
 ): TodayCardDraft {
   const everything = [draft.headline, draft.teaser, ...draft.story, ...draft.try, ...draft.skip, ...CARD_AREAS.map((a) => draft.area_lines?.[a] ?? "")];
-  // A leak of engine vocabulary, a prediction or a clinical label means the whole draft is not to be trusted.
-  if (everything.some((t) => scanVocabulary(clean(String(t))).length > 0)) return draft;
+  // A leak of engine vocabulary means the whole draft is not to be trusted. A sentence that predicts or labels is removed
+  // like any other bad sentence: refusing the page for it served members the short authored text day after day.
+  if (everything.some((t) => scanVocabulary(clean(String(t))).some((v) => !REMOVABLE_VOCABULARY.has(v.code)))) return draft;
   const phrase = clean(draft.highlight_phrase);
   const pack = TODAY_CATALOGUE[packIdFor(plan)];
   const recent = context.recent ?? [];

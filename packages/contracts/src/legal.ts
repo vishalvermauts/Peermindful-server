@@ -73,7 +73,7 @@ const privacy: LegalDoc = {
       heading: "What we collect",
       paragraphs: ["We collect what you give us, what is needed to sign you in and what the app works out to show you."],
       bullets: [
-        "Sign-in identity. You can sign in with Google, an emailed link or, for accounts we set up, a password. Google Firebase Authentication holds your email address and, with Google sign-in, the name and picture on your Google account. Our own database stores a sign-in reference and the date your email was verified, not your email address.",
+        "Sign-in identity. You can sign in with Google, an emailed link or an email address and password. Google Firebase Authentication holds your email address and, with Google sign-in, the name and picture on your Google account. Our own database stores a sign-in reference and the date your email was verified, not your email address.",
         "Profile. The name you choose, your country, language setting, time zone, preferred tone and the areas of life that matter to you.",
         "Birth details. Your birth date, and your birth time and place if you add them. They are encrypted.",
         "People you add. A name or label, how you know them and their birth details. The birth details are encrypted. The name and relationship are stored separately from your main records, without field encryption.",

@@ -23,7 +23,7 @@ const draft = (p: InsightPlan, over: Partial<TodayCardDraft> = {}): TodayCardDra
   highlight_phrase: "product role", highlight_source: [...buildTodayCardPrompt(p).sources.keys()][0] as string, ...over,
 });
 /** A prediction is never repaired, so this draft is always refused. */
-const refused = (p: InsightPlan): TodayCardDraft => draft(p, { headline: "You will get there before long" });
+const refused = (p: InsightPlan): TodayCardDraft => draft(p, { headline: "Your horoscope looks kind today" });
 
 function scripted(replies: ReadonlyArray<{ model: string; card: TodayCardDraft }>) {
   const requests: Array<{ system: string; user: string; skip: readonly string[] }> = [];
@@ -53,8 +53,8 @@ describe("the writer rewrites its own refused draft once", () => {
     expect(m.requests).toHaveLength(2);
     expect(m.requests[1]!.skip).toEqual([]); // the writer is not skipped
     expect(m.requests[1]!.user).toContain("<previous_answer>");
-    expect(m.requests[1]!.user).toContain("You will get there before long");
-    expect(m.requests[1]!.system).toContain("deterministic_prediction");
+    expect(m.requests[1]!.user).toContain("Your horoscope looks kind today");
+    expect(m.requests[1]!.system).toContain("astrology_term");
   });
 
   it("then gives the next model its own page, and stops at three calls", async () => {

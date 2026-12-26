@@ -118,13 +118,13 @@ function insightScript(i: Insight, early: boolean): ListenScript {
   // One sentence per segment: the player shows the current segment above its controls, and a whole page pushed them off
   // the screen (A67 device run). The longer pause stays at the end of each page.
   const body = (pages.length > 0 ? pages : [fallback]).flatMap((page) =>
-    splitSentences(page).map((text, n, all) => ({ text, pause_seconds: pages.length === 0 ? 2 : n === all.length - 1 ? 5 : 0 })),
+    splitSentences(page).map((text, n, all) => ({ text, pause_seconds: pages.length === 0 ? 2 : n === all.length - 1 ? 2 : 0 })),
   );
   const segments = [
     // Only true things: a note may rest on birth details alone, with nothing the user has shared (A60).
-    { text: "Here is today's note.", pause_seconds: 3 },
+    { text: "Here is today's note.", pause_seconds: 1 },
     ...body,
-    { text: "Take a breath before you carry on with your day.", pause_seconds: 3 },
+    { text: "Take a breath before you carry on with your day.", pause_seconds: 1 },
   ];
   return { id: INSIGHT_ID, kind: "insight", title: i.today_card?.headline ?? "Today's insight", duration_seconds: estimateSeconds(segments), segments, based_on: i.evidence };
 }
