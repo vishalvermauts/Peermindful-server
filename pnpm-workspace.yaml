@@ -1,0 +1,13 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  swisseph3: false # prebuilt N-API binary loads without install script (A2 verified); dev-only per DEC-051
+  "@parcel/watcher": false # optional file watcher with prebuilt binaries; no install script needed
+  '@firebase/util': false # postinstall only writes optional env defaults; not needed (A17)
+  protobufjs: false # postinstall is a version-scheme check only (A17)
+# Pins (not policy exceptions): keep react-navigation internals on releases older than the
+# minimumReleaseAge window. Re-evaluate when upgrading react-navigation.
+overrides:
+  "@react-navigation/core": 7.25.1
+  "@react-navigation/elements": 2.9.47

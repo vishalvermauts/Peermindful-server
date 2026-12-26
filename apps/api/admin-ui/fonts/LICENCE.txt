@@ -1,0 +1,2 @@
+Fraunces and Archivo are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Files copied from the @expo-google-fonts/fraunces and @expo-google-fonts/archivo packages.

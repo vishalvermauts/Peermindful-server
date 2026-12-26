@@ -1,0 +1,66 @@
+/* Sky, ink and clay, taken from the e10 logo. */
+@font-face { font-family: Fraunces; src: url(/admin/fonts/fraunces-600.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: Archivo; src: url(/admin/fonts/archivo-400.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Archivo; src: url(/admin/fonts/archivo-600.ttf); font-weight: 600; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --bg: #eef3f9; --surface: #ffffff; --sky: #a5c2df; --sky-soft: #dbe8f5; --ink: #1e354a; --muted: #4c6175;
+  --line: #c9d8e8; --clay: #a8482e; --clay-soft: #fbeae3; --bar: #35699c;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #101b26; --surface: #172633; --sky: #35597c; --sky-soft: #213a52; --ink: #eef4fa; --muted: #abbdce;
+    --line: #2f465c; --clay: #f0a080; --clay-soft: #3a241d; --bar: #7fb0de; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 Archivo, system-ui, sans-serif; }
+h1, h2, .brand { font-family: Fraunces, Georgia, serif; font-weight: 600; }
+h1 { font-size: 1.9rem; margin: .2rem 0 1rem; }
+h2 { font-size: 1.2rem; margin: 1.8rem 0 .6rem; }
+header { display: flex; align-items: center; gap: .75rem; padding: .75rem 1.25rem; background: var(--sky); }
+header img { border-radius: 10px; }
+.brand { font-size: 1.3rem; }
+.brand span { color: var(--clay); }
+@media (prefers-color-scheme: dark) { .brand span { color: #ffc2a8; } }
+#who { margin-left: auto; font-size: .85rem; overflow-wrap: anywhere; }
+#signout { margin: 0; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem; padding: .5rem 1.25rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+nav a { padding: .45rem .8rem; border-radius: 999px; color: var(--ink); text-decoration: none; }
+nav a:hover { background: var(--sky-soft); }
+nav a[aria-current="page"] { background: var(--ink); color: var(--surface); }
+main { max-width: 68rem; margin: 0 auto; padding: 1.25rem; }
+a, button, input, summary { outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--bar); }
+button, input, select { font: inherit; color: var(--ink); min-height: 2.6rem; border-radius: 10px; }
+button { background: var(--ink); color: var(--surface); border: 0; padding: .4rem 1rem; font-weight: 600; cursor: pointer; }
+button.quiet { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+button:disabled { opacity: .4; cursor: default; }
+input { background: var(--surface); border: 1px solid var(--line); padding: .4rem .75rem; }
+form.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0 0 .75rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem; }
+.card, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .9rem 1rem; }
+.card span { display: block; color: var(--muted); font-size: .85rem; }
+.card strong { display: block; font: 600 1.9rem/1.25 Fraunces, Georgia, serif; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .5rem .9rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: .82rem; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
+.note { color: var(--muted); font-size: .88rem; }
+.alert { background: var(--clay-soft); border: 1px solid var(--clay); border-radius: 14px; padding: .9rem 1rem; }
+.pager { display: flex; gap: .5rem; align-items: center; margin-top: .75rem; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { fill: var(--muted); font-size: 11px; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .bar { fill: var(--bar); }
+.chart .hit { fill: transparent; }
+.chart .hit:hover { fill: var(--sky-soft); fill-opacity: .45; }
+details { margin-top: .5rem; }
+summary { cursor: pointer; color: var(--muted); }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); border-radius: 8px; padding: .3rem .6rem; font-size: .82rem; z-index: 5; }
+.signin { max-width: 26rem; margin: 2.5rem auto; text-align: center; }
+.signin img { border-radius: 24px; }
+.signin form.row { justify-content: center; }

@@ -1,0 +1,976 @@
+{
+ "note": "Per-day expression themes from @peermindful/astro-engine (western_tropical_v0, ruleset as in the engine at build time) for a DOB-only user (1985-11-02, birth time unknown, Europe/London), 2026-12-18 onward. Used only as test input; themes at or above 0.3 define the periods.",
+ "days": [
+  {
+   "date": "2026-12-18",
+   "themes": []
+  },
+  {
+   "date": "2026-12-19",
+   "themes": []
+  },
+  {
+   "date": "2026-12-20",
+   "themes": [
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.8,
+     "guidanceKind": "rest"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.06,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.12,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.18,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.24,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.29,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "themes": [
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.8,
+     "guidanceKind": "rest"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.35,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.4,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.44,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.48,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "career.preparation_window",
+     "strength": 0.1,
+     "guidanceKind": "prepare"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.52,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "career.preparation_window",
+     "strength": 0.45,
+     "guidanceKind": "prepare"
+    },
+    {
+     "id": "communication.clear_exchange",
+     "strength": 0.09,
+     "guidanceKind": "reach_out"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "themes": [
+    {
+     "id": "career.preparation_window",
+     "strength": 0.7,
+     "guidanceKind": "prepare"
+    },
+    {
+     "id": "communication.clear_exchange",
+     "strength": 0.57,
+     "guidanceKind": "reach_out"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.56,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "themes": [
+    {
+     "id": "communication.clear_exchange",
+     "strength": 0.6,
+     "guidanceKind": "reach_out"
+    },
+    {
+     "id": "career.preparation_window",
+     "strength": 0.59,
+     "guidanceKind": "prepare"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.59,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.6,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "career.preparation_window",
+     "strength": 0.23,
+     "guidanceKind": "prepare"
+    },
+    {
+     "id": "communication.clear_exchange",
+     "strength": 0.15,
+     "guidanceKind": "reach_out"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.58,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.55,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.53,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.51,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.5,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.49,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-09",
+   "themes": [
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.8,
+     "guidanceKind": "rest"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.48,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-10",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.47,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.07,
+     "guidanceKind": "rest"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.48,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.49,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.5,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-14",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.51,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.53,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-16",
+   "themes": [
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.8,
+     "guidanceKind": "rest"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.55,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-17",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.58,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.56,
+     "guidanceKind": "rest"
+    },
+    {
+     "id": "career.review_progress",
+     "strength": 0.2,
+     "guidanceKind": "review"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-18",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.6,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "career.review_progress",
+     "strength": 0.53,
+     "guidanceKind": "review"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-19",
+   "themes": [
+    {
+     "id": "career.review_progress",
+     "strength": 0.6,
+     "guidanceKind": "review"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.59,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-20",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.59,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.55,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "career.review_progress",
+     "strength": 0.33,
+     "guidanceKind": "review"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-21",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.51,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-22",
+   "themes": [
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.7,
+     "guidanceKind": "rest"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.47,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-23",
+   "themes": [
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.8,
+     "guidanceKind": "rest"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.42,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-24",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.5,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.37,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-25",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.32,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-26",
+   "themes": [
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.26,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-27",
+   "themes": [
+    {
+     "id": "career.review_progress",
+     "strength": 0.19,
+     "guidanceKind": "review"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.19,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-28",
+   "themes": [
+    {
+     "id": "career.review_progress",
+     "strength": 0.43,
+     "guidanceKind": "review"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.13,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-29",
+   "themes": [
+    {
+     "id": "career.review_progress",
+     "strength": 0.66,
+     "guidanceKind": "review"
+    },
+    {
+     "id": "growth.try_something_new",
+     "strength": 0.06,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-30",
+   "themes": [
+    {
+     "id": "career.review_progress",
+     "strength": 0.7,
+     "guidanceKind": "review"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-31",
+   "themes": [
+    {
+     "id": "career.review_progress",
+     "strength": 0.5,
+     "guidanceKind": "review"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-01",
+   "themes": [
+    {
+     "id": "career.review_progress",
+     "strength": 0.26,
+     "guidanceKind": "review"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-02",
+   "themes": [
+    {
+     "id": "career.review_progress",
+     "strength": 0.03,
+     "guidanceKind": "review"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-03",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "themes": []
+  },
+  {
+   "date": "2027-02-05",
+   "themes": [
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.71,
+     "guidanceKind": "rest"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-06",
+   "themes": [
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.8,
+     "guidanceKind": "rest"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-07",
+   "themes": []
+  },
+  {
+   "date": "2027-02-08",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-09",
+   "themes": []
+  },
+  {
+   "date": "2027-02-10",
+   "themes": [
+    {
+     "id": "relationships.reach_out_favourable",
+     "strength": 0.16,
+     "guidanceKind": "reach_out"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-11",
+   "themes": [
+    {
+     "id": "relationships.reach_out_favourable",
+     "strength": 0.51,
+     "guidanceKind": "reach_out"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-12",
+   "themes": [
+    {
+     "id": "relationships.reach_out_favourable",
+     "strength": 0.6,
+     "guidanceKind": "reach_out"
+    },
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.09,
+     "guidanceKind": "rest"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-13",
+   "themes": [
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.8,
+     "guidanceKind": "rest"
+    },
+    {
+     "id": "relationships.reach_out_favourable",
+     "strength": 0.35,
+     "guidanceKind": "reach_out"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-14",
+   "themes": []
+  },
+  {
+   "date": "2027-02-15",
+   "themes": []
+  },
+  {
+   "date": "2027-02-16",
+   "themes": []
+  },
+  {
+   "date": "2027-02-17",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-18",
+   "themes": []
+  },
+  {
+   "date": "2027-02-19",
+   "themes": [
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.8,
+     "guidanceKind": "rest"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-20",
+   "themes": []
+  },
+  {
+   "date": "2027-02-21",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-22",
+   "themes": []
+  },
+  {
+   "date": "2027-02-23",
+   "themes": []
+  },
+  {
+   "date": "2027-02-24",
+   "themes": []
+  },
+  {
+   "date": "2027-02-25",
+   "themes": [
+    {
+     "id": "career.preparation_window",
+     "strength": 0.03,
+     "guidanceKind": "prepare"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-26",
+   "themes": [
+    {
+     "id": "career.preparation_window",
+     "strength": 0.27,
+     "guidanceKind": "prepare"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-27",
+   "themes": [
+    {
+     "id": "career.preparation_window",
+     "strength": 0.5,
+     "guidanceKind": "prepare"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-28",
+   "themes": [
+    {
+     "id": "career.preparation_window",
+     "strength": 0.7,
+     "guidanceKind": "prepare"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-01",
+   "themes": [
+    {
+     "id": "career.preparation_window",
+     "strength": 0.66,
+     "guidanceKind": "prepare"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-02",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "career.preparation_window",
+     "strength": 0.43,
+     "guidanceKind": "prepare"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-03",
+   "themes": [
+    {
+     "id": "career.preparation_window",
+     "strength": 0.2,
+     "guidanceKind": "prepare"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-04",
+   "themes": []
+  },
+  {
+   "date": "2027-03-05",
+   "themes": [
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.8,
+     "guidanceKind": "rest"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-06",
+   "themes": []
+  },
+  {
+   "date": "2027-03-07",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    },
+    {
+     "id": "relationships.patience_needed",
+     "strength": 0.2,
+     "guidanceKind": "reflect"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-08",
+   "themes": [
+    {
+     "id": "relationships.patience_needed",
+     "strength": 0.44,
+     "guidanceKind": "reflect"
+    },
+    {
+     "id": "career.visible_action",
+     "strength": 0.1,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-09",
+   "themes": [
+    {
+     "id": "relationships.patience_needed",
+     "strength": 0.6,
+     "guidanceKind": "reflect"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-10",
+   "themes": [
+    {
+     "id": "relationships.patience_needed",
+     "strength": 0.52,
+     "guidanceKind": "reflect"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-11",
+   "themes": [
+    {
+     "id": "relationships.patience_needed",
+     "strength": 0.28,
+     "guidanceKind": "reflect"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-12",
+   "themes": [
+    {
+     "id": "wellbeing.rest_and_pace",
+     "strength": 0.8,
+     "guidanceKind": "rest"
+    },
+    {
+     "id": "relationships.patience_needed",
+     "strength": 0.05,
+     "guidanceKind": "reflect"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-13",
+   "themes": []
+  },
+  {
+   "date": "2027-03-14",
+   "themes": []
+  },
+  {
+   "date": "2027-03-15",
+   "themes": []
+  },
+  {
+   "date": "2027-03-16",
+   "themes": [
+    {
+     "id": "career.visible_action",
+     "strength": 0.8,
+     "guidanceKind": "act"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-17",
+   "themes": []
+  }
+ ]
+}
